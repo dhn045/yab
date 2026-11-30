@@ -2028,6 +2028,10 @@ final class Folders: ObservableObject {
                         if opening { unpeekedFolders.remove(each.id) }
                         emptyChanged(each)
                     }
+                    if !opening {
+                        work()
+                        putDownHidden(in: nest)
+                    }
                 } else if opening {
                     open.insert(id)
                 } else {
@@ -2058,6 +2062,19 @@ final class Folders: ObservableObject {
             browser?.rememberSession()
         } else {
             Agents.shared.session(id)?.looked = Date()
+        }
+    }
+
+    /// A folder of yours shut puts down the opened tabs it hides, as ⌘W
+    /// on each would: its row is a saved link again and the page is let go,
+    /// as Arc's pinned tab is when its folder is collapsed. Not the tab on
+    /// screen, which stays out, nor one that sleep would spare (playing, on
+    /// a call, downloading) or that holds something typed.
+    private func putDownHidden(in nest: Nest) {
+        guard let browser else { return }
+        for tab in browser.tabs where tab.kept && !tab.unopened && !tab.gone && tab.nest?.within(nest) == true {
+            guard places[tab.id]?.shown == false, !tab.draft else { continue }
+            if tab.asleep || browser.awake(because: tab, waiving: ["kept", "still loading"]) == nil { tab.rest() }
         }
     }
 

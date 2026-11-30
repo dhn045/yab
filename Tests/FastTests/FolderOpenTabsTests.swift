@@ -105,6 +105,54 @@ struct FolderOpenTabsTests {
         #expect(browser.folderBook.place(of: x)?.shown == false)
         #expect(browser.folderBook.place(of: unopened)?.shown == false)
     }
+    /// A folder shut puts down the opened tabs it hides: each is a saved
+    /// link again. The one on screen stays open, out under the folder.
+    @Test func shuttingAFolderPutsDownTheOpenedTabsItHides() {
+        let window = UUID(), browser = Browser(windowID: window)
+        browser.takeOwnFolders()
+        let folder = Nest(name: "资讯", open: true)
+        let reddit = Tab(), x = Tab(), unopened = Tab(), outside = Tab()
+        let tabs = [reddit, x, unopened, outside]
+        defer {
+            browser.folderBook.browser = nil
+            browser.dozing?.invalidate()
+            browser.stuck.timer?.invalidate()
+            browser.pressure?.cancel()
+            tabs.forEach { $0.close() }
+            try? FileManager.default.removeItem(at: Store.file("session-window-\(window.uuidString).json"))
+            Store.settings.removeObject(forKey: "window.\(window.uuidString).space")
+        }
+        for (index, tab) in tabs.enumerated() {
+            tab.restore(url: URL(string: "about:blank#folder-shut-\(index)")!, title: "Tab \(index)")
+            browser.prepare(tab)
+        }
+        for tab in [reddit, x, unopened] { tab.kept = true; tab.nest = folder }
+        browser.lay(tabs)
+        browser.activeID = outside.id
+        browser.folderBook.refresh()
+        browser.select(reddit)
+        browser.select(x)
+        browser.folderBook.refresh()
+        #expect(!reddit.unopened && !x.unopened && unopened.unopened)
+
+        browser.folderBook.toggle(folder.key)
+        browser.folderBook.refresh()
+        #expect(!folder.open)
+        // The one on screen stays out and open.
+        #expect(browser.folderBook.place(of: x)?.shown == true)
+        #expect(!x.unopened)
+        // The other opened one is put down with the folder.
+        #expect(browser.folderBook.place(of: reddit)?.shown == false)
+        #expect(reddit.unopened)
+
+        // Opening the folder again shows it as a link, not an open tab.
+        browser.select(outside)
+        folder.open = true
+        browser.folderBook.refresh()
+        #expect(browser.folderBook.place(of: reddit)?.shown == true)
+        #expect(reddit.unopened && !x.unopened)
+    }
+
     @Test func hiddenFoldersSurviveUnrelatedSelectionAndListChanges() throws {
         let w = NestedFoldersBrowserTests.world()
         defer { w.done() }
