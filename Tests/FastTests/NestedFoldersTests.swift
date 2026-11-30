@@ -77,7 +77,7 @@ struct NestedFoldersTests {
 
     /// Under a shut ancestor only the tab on screen is out. Once a
     /// tab outside the folder is picked, nothing of the folder's is.
-    @Test func aShutFolderShowsOnlyTheTabOnScreen() {
+    @Test func aShutFolderHidesItsOpenedTabsAfterFocusMovesAway() {
         let (an, _, tabs) = Self.tree(analytics: false)
         let placed = Self.lay(tabs, active: tabs[1].id)
         #expect(placed[tabs[0].id]?.shown == false)
