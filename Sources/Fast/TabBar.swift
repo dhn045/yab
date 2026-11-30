@@ -2303,8 +2303,7 @@ enum StripItem: Identifiable {
         let loose = tabs.filter { $0.pin == nil }
         let made = Folders.marked(Folders.nests(in: loose) + Folders.tasks(in: loose), among: loose)
         let byID = Dictionary(made.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
-        let places = Folders.lay(made, isOpen: { Folders.isOpen($0, among: open) }, whole: whole, folding: [], active: active,
-                                 awake: Folders.awake(in: loose)).places
+        let places = Folders.lay(made, isOpen: { Folders.isOpen($0, among: open) }, whole: whole, folding: [], active: active).places
         var out: [StripItem] = []
         var kept = false
         var stroked = false
