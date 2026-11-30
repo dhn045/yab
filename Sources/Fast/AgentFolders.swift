@@ -1065,7 +1065,7 @@ final class Folders: ObservableObject {
     /// under its folder while it is open, for a task's the first `atOnce`
     /// unless the rest were let out; the tab you are on, its pair and any asking
     /// shown whatever, but in a folder carried whole. A folder of yours
-    /// shut hides the rest, loaded or not (#1007). The last shown row of
+    /// shut hides the rest. The last shown row of
     /// a task's folder holding some back says how many. A sealed folder's
     /// tabs are never shown, nor listed, not even the one you are on.
     static func lay(_ made: [Folder], isOpen: (Folder) -> Bool, whole: Set<String>, folding: Set<String>,
