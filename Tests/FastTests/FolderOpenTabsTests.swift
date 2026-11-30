@@ -31,7 +31,7 @@ struct FolderOpenTabsTests {
         }
     }
 
-    /// #1007: a shut folder hides what is in it, loaded or not, but the tab
+    /// A shut folder hides what is in it, loaded or not, but the tab
     /// on screen. An opened row goes back in once another tab is picked.
     @Test(arguments: [false, true])
     func openedRowsGoBackInAfterLeavingAHoverListOrExpandedFolder(_ expanded: Bool) {

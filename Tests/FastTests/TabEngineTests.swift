@@ -626,7 +626,7 @@ struct TabEngineTests {
         #expect(!tab.wake() && factory.choices.count == 1)
     }
 
-    /// #1007: a loaded page of either engine stays in its shut folder
+    /// A loaded page of either engine stays in its shut folder
     /// while another tab is on screen.
     @Test func anOpenedFolderTabWithNoWebKitViewStaysInItsShutFolder() {
         let factory = Factory(), tab = make(factory, engine: .chromium)
