@@ -628,7 +628,7 @@ struct TabEngineTests {
 
     /// A loaded page of either engine stays in its shut folder
     /// while another tab is on screen.
-    @Test func anOpenedFolderTabWithNoWebKitViewStaysInItsShutFolder() {
+    @Test func anOpenedFolderTabWithNoWebKitViewIsHiddenAfterLeavingIt() {
         let factory = Factory(), tab = make(factory, engine: .chromium)
         defer { tab.close() }
         let folder = Nest(name: "资讯", open: false)
